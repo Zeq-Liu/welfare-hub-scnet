@@ -1,0 +1,22 @@
+{
+  "id": "welfare-hub-scnet",
+  "name": "AI 福利社 · SCNet 超算互联网",
+  "description": "接入国家超算互联网（SCNet）的模型额度：账号密码或手机验证码登录，插件自动换取调用凭证并处理会话续期，支持量包、试用配额与套餐额度的余额查询。",
+  "version": "0.1.0",
+  "protocol": 1,
+  "license": "AGPL-3.0-only",
+  "provider_category": "agent",
+  "providers": [
+    {
+      "id": "scnet",
+      "label": "SCNet 超算互联网",
+      "order": 40,
+      "default_enabled": true
+    }
+  ],
+  "entry": {
+    "wasm32-unknown-unknown": "welfare-hub-scnet.wasm"
+  },
+  "icons": "assets",
+  "homepage": "https://github.com/Zeq-Liu/welfare-hub-scnet"
+}
