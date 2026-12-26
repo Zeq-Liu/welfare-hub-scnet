@@ -1,0 +1,29 @@
+[package]
+name = "agent2api-wasm-scnet"
+version = "0.1.3"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# 上游 SDK，与 ProvidersPlugin/Agent2Providers 的 wasm/sdk 同一份。
+# 用 git 依赖而不是 path，仓库单独 clone 下来也能构建。
+agent2api-wasm-sdk = { git = "https://github.com/ProvidersPlugin/Agent2Providers", branch = "main" }
+serde_json = "1"
+# SCNet 的账号密码要先做 RSA/PKCS#1 v1.5 加密再提交，
+# 公钥内置在 endpoints.rs（来自客户端二进制里那把固定 key）。
+rsa = { version = "0.9", default-features = false }
+base64 = "0.22"
+# rsa 的 encrypt 要 CryptoRngCore；wasm 没有 getrandom，
+# 所以自己实现一个基于宿主 random.v1 的 RNG。
+rand_core = { version = "0.6", default-features = false }
+
+# 单插件仓库直接构建时用这份配置；在 workspace 里构建时以根 Cargo.toml 为准。
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
